@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Dark Souls III Starting Class Are You?</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root{
+  --ash:#0e0b08;
+  --char:#191410;
+  --char-2:#211a13;
+  --ember:#e08a2e;
+  --ember-dim:#8a5620;
+  --gold:#c9a86a;
+  --parchment:#d9cfba;
+  --faded:#7d7263;
+  --line:#332a1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ash)}
+body{
+  font-family:'EB Garamond',Georgia,serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224,138,46,.07), transparent 60%),
+    var(--ash);
+  color:var(--parchment);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:2.5rem 1.25rem 4rem;
+  line-height:1.55;
+}
+.frame{width:100%;max-width:680px}
+
+/* ---------- header ---------- */
+.eyebrow{
+  font-family:'Cinzel',serif;
+  font-size:.7rem;
+  letter-spacing:.45em;
+  color:var(--ember);
+  text-align:center;
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+h1{
+  font-family:'Cinzel',serif;
+  font-weight:600;
+  font-size:clamp(1.5rem,4.5vw,2.2rem);
+  text-align:center;
+  letter-spacing:.08em;
+  color:var(--gold);
+  margin-bottom:.75rem;
+}
+.intro{
+  text-align:center;
+  color:var(--faded);
+  font-size:1.05rem;
+  max-width:32rem;
+  margin:0 auto 2.25rem;
+  font-style:italic;
+}
+.rule{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--ember-dim),transparent);
+  margin:1.5rem auto 2rem;
+  width:70%;
+}
+
+/* ---------- progress ---------- */
+.progress-label{
+  font-family:'Cinzel',serif;
+  font-size:.75rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:var(--faded);
+  text-align:center;
+  margin-bottom:.6rem;
+}
+.progress-track{
+  height:5px;
+  background:var(--char-2);
+  border:1px solid var(--line);
+  margin-bottom:2.25rem;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--ember-dim),var(--ember));
+  width:0;
+  transition:width .4s ease;
+}
+
+/* ---------- question ---------- */
+.q-text{
+  font-size:1.3rem;
+  font-weight:500;
+  margin-bottom:1.5rem;
+  text-align:center;
+  color:var(--parchment);
+}
+.options{display:flex;flex-direction:column;gap:.7rem}
+.opt{
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:1.05rem;
+  text-align:left;
+  color:var(--parchment);
+  background:var(--char);
+  border:1px solid var(--line);
+  padding:.85rem 1.1rem;
+  cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,transform .15s ease;
+  width:100%;
+}
+.opt:hover{
+  border-color:var(--ember);
+  background:var(--char-2);
+}
+.opt:focus-visible{
+  outline:2px solid var(--ember);
+  outline-offset:2px;
+}
+.opt:active{transform:scale(.995)}
+
+/* ---------- souls banner (signature) ---------- */
+.banner{
+  position:relative;
+  margin:2.5rem calc(50% - 50vw) 2rem;
+  padding:2.6rem 1rem;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.82) 22%,rgba(0,0,0,.82) 78%,transparent);
+  text-align:center;
+  animation:bannerIn 1.6s ease both;
+}
+.banner::before,.banner::after{
+  content:"";
+  position:absolute;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.45;
+}
+.banner::before{top:14%}
+.banner::after{bottom:14%}
+.banner .sub{
+  font-family:'Cinzel',serif;
+  font-size:.65rem;
+  letter-spacing:.6em;
+  text-transform:uppercase;
+  color:var(--faded);
+  margin-bottom:.9rem;
+}
+.banner .name{
+  font-family:'Cinzel',serif;
+  font-weight:700;
+  font-size:clamp(1.9rem,7vw,3.1rem);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--gold);
+  text-shadow:0 0 26px rgba(224,138,46,.35);
+  padding-left:.28em; /* balance tracking */
+}
+@keyframes bannerIn{
+  from{opacity:0;transform:scale(1.04);filter:blur(3px)}
+  to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+/* ---------- result body ---------- */
+.result{animation:fadeUp .8s ease .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.epithet{
+  text-align:center;
+  font-style:italic;
+  color:var(--ember);
+  font-size:1.1rem;
+  margin-bottom:1.4rem;
+}
+.blurb{
+  max-width:34rem;
+  margin:0 auto 2rem;
+  font-size:1.08rem;
+}
+.panel{
+  background:var(--char);
+  border:1px solid var(--line);
+  padding:1.4rem 1.5rem;
+  margin-bottom:1.25rem;
+}
+.panel h3{
+  font-family:'Cinzel',serif;
+  font-weight:600;
+  font-size:.8rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ember);
+  margin-bottom:1rem;
+}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2rem}
+@media(max-width:520px){.statgrid{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:6.2rem 1fr 1.6rem;align-items:center;gap:.6rem;font-size:.95rem}
+.stat .bar{height:6px;background:var(--char-2);border:1px solid var(--line);position:relative}
+.stat .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--ember-dim),var(--gold));transform-origin:left;display:block}
+.stat .val{color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.stat .lbl{color:var(--faded)}
+.gear{list-style:none}
+.gear li{padding:.2rem 0;font-size:1.02rem}
+.gear li::before{content:"— ";color:var(--ember-dim)}
+.runner{
+  text-align:center;
+  color:var(--faded);
+  font-size:.98rem;
+  margin:1.6rem 0 2rem;
+}
+.runner b{color:var(--parchment);font-weight:500}
+.sl-note{color:var(--faded);font-size:.9rem;margin-top:.8rem;font-style:italic}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:block;
+  margin:0 auto;
+  font-family:'Cinzel',serif;
+  font-size:.85rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+  background:transparent;
+  border:1px solid var(--ember-dim);
+  padding:.9rem 2.4rem;
+  cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.btn:hover{border-color:var(--ember);background:rgba(224,138,46,.08)}
+.btn:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+
+.hidden{display:none}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="eyebrow">A Quiz for the Ashen One</div>
+  <h1>Which Starting Class<br>Should You Pick?</h1>
+
+  <!-- INTRO -->
+  <div id="intro">
+    <p class="intro">Twelve questions on how you fight, level, and die. Answer honestly — the Fire Keeper is watching — and receive the Dark&nbsp;Souls&nbsp;III starting class that fits your soul.</p>
+    <div class="rule"></div>
+    <button class="btn" id="startBtn">Begin</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="hidden">
+    <div class="progress-label" id="progressLabel"></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="options"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hidden">
+    <div class="banner">
+      <div class="sub">Class Discovered</div>
+      <div class="name" id="resName"></div>
+    </div>
+    <div class="result">
+      <div class="epithet" id="resEpithet"></div>
+      <p class="blurb" id="resBlurb"></p>
+      <div class="panel">
+        <h3>Attribute Spread</h3>
+        <div class="statgrid" id="resStats"></div>
+        <div class="sl-note" id="resSL"></div>
+      </div>
+      <div class="panel">
+        <h3>Starting Equipment</h3>
+        <ul class="gear" id="resGear"></ul>
+      </div>
+      <div class="runner" id="resRunner"></div>
+      <button class="btn" id="retryBtn">Rekindle &amp; Retry</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ data ============ */
+const CLASSES = {
+  knight:{
+    name:"Knight", epithet:"An obscure knight of poor renown who collapsed roaming the land.",
+    sl:9, stats:{Vigor:12,Attunement:10,Endurance:11,Vitality:15,Strength:13,Dexterity:12,Intelligence:9,Faith:9,Luck:7},
+    gear:["Long Sword","Knight Shield","Full Knight Set"],
+    blurb:"You value what works. A straight sword, a 100% physical shield, and armor that shrugs off mistakes — the Knight is the game's most forgiving start, and its quality stat spread grows into nearly any melee build. You're not boring; you're reliable. There's a difference, and it's measured in boss attempts."
+  },
+  mercenary:{
+    name:"Mercenary", epithet:"A mercenary and veteran of the battlefield, with a sharp eye and a hand for firearms... well, twinblades.",
+    sl:8, stats:{Vigor:11,Attunement:12,Endurance:11,Vitality:10,Strength:10,Dexterity:16,Intelligence:10,Faith:8,Luck:9},
+    gear:["Sellsword Twinblades","Wooden Shield","Sellsword Set"],
+    blurb:"You'd rather dodge than block, and you win fights by simply never being where the attack lands. The Mercenary's 16 Dexterity and the infamous Sellsword Twinblades — arguably the strongest weapon in the game — mean your only real weakness is your own greed for one more hit."
+  },
+  warrior:{
+    name:"Warrior", epithet:"A descendant of northern warriors famed for their brawn.",
+    sl:7, stats:{Vigor:14,Attunement:6,Endurance:12,Vitality:11,Strength:16,Dexterity:9,Intelligence:8,Faith:9,Luck:11},
+    gear:["Battle Axe","Round Shield","Northern Set"],
+    blurb:"Subtlety is for people with low Strength. The Warrior starts with 16 Strength, the highest Vigor of any class, and a Battle Axe that staggers half of Lothric. Your build path is a straight line toward the biggest weapon you can lift, and honestly? It works."
+  },
+  herald:{
+    name:"Herald", epithet:"A herald of an ancient order, entrusted with a mission of undeath.",
+    sl:9, stats:{Vigor:12,Attunement:10,Endurance:9,Vitality:12,Strength:12,Dexterity:11,Intelligence:8,Faith:13,Luck:11},
+    gear:["Spear","Kite Shield","Talisman — Heal Aid","Herald Set"],
+    blurb:"You're the friend everyone wants in their world. Spear-and-shield poke keeps you safe, Heal Aid keeps you topped up between bonfires, and your Faith base opens into buffs and miracles. The Herald is the co-op paladin start — measured, supportive, and quietly very hard to kill."
+  },
+  thief:{
+    name:"Thief", epithet:"A common thief and pitiful deserter, apt to sneak about.",
+    sl:5, stats:{Vigor:10,Attunement:11,Endurance:10,Vitality:9,Strength:9,Dexterity:13,Intelligence:10,Faith:8,Luck:14},
+    gear:["Bandit's Knife","Iron Round Shield","Military Bow + Arrows","Deserter Set"],
+    blurb:"Why fight fair when you can fight effectively? The Thief's 14 Luck feeds bleed procs, the Bandit's Knife shreds on ripostes, and you start with a bow because sometimes the correct answer is 'from over here.' Low starting level means maximum build freedom, too — the min-maxer's secret."
+  },
+  assassin:{
+    name:"Assassin", epithet:"An assassin who stalks their prey from the shadows.",
+    sl:10, stats:{Vigor:10,Attunement:14,Endurance:11,Vitality:10,Strength:10,Dexterity:14,Intelligence:11,Faith:9,Luck:10},
+    gear:["Estoc","Target Shield","Sorcerer's Staff — Spook","Assassin Set"],
+    blurb:"Precision is your whole personality. The Estoc rewards spacing, the Target Shield begs you to parry, and Spook lets you skip fall damage and footstep sound like the game owes you a favor. You're the spellblade start — a fencer with just enough sorcery to be unfair."
+  },
+  sorcerer:{
+    name:"Sorcerer", epithet:"A loner who left formal academia to pursue further research.",
+    sl:6, stats:{Vigor:9,Attunement:16,Endurance:9,Vitality:7,Strength:7,Dexterity:12,Intelligence:16,Faith:7,Luck:12},
+    gear:["Mail Breaker","Sorcerer's Staff","Soul Arrow &amp; Heavy Soul Arrow","Sorcerer Set"],
+    blurb:"Melee is what happens when a sorcerer runs out of FP, and you intend never to find out. 16 Intelligence and 16 Attunement from level 6 make you the purest caster start in the game. The early hours are fragile; the late game is you deleting bosses from the far side of the arena."
+  },
+  pyromancer:{
+    name:"Pyromancer", epithet:"A pyromancer from a remote region who manipulates flame.",
+    sl:8, stats:{Vigor:11,Attunement:12,Endurance:10,Vitality:8,Strength:12,Dexterity:9,Intelligence:14,Faith:14,Luck:7},
+    gear:["Hand Axe","Pyromancy Flame — Fireball","Pyromancer Set"],
+    blurb:"Every problem in Lothric is flammable, and you have the solution in your bare hand. Split Int/Faith scaling makes the Pyromancer the great hybrid — real melee with the Hand Axe, real spellcasting with the Flame, and chaos-infused weapons waiting down the road. Fire fixes everything."
+  },
+  cleric:{
+    name:"Cleric", epithet:"A traveling cleric who collapsed from exhaustion, channeling miracles.",
+    sl:7, stats:{Vigor:10,Attunement:14,Endurance:9,Vitality:7,Strength:12,Dexterity:8,Intelligence:7,Faith:16,Luck:13},
+    gear:["Mace","Blue Wooden Shield","Talisman — Heal &amp; Force","Cleric Set"],
+    blurb:"Faith is a stat, and yours is 16. The Cleric pairs miracles with the humble Mace — a strike weapon that quietly counters half the enemies in the game — and grows into lightning spears, healing for the whole summon party, and eventually the mighty Sunlight Spear. Praise it."
+  },
+  deprived:{
+    name:"Deprived", epithet:"Naked and of unknown origin. Has nothing but a club and old plank.",
+    sl:1, stats:{Vigor:10,Attunement:10,Endurance:10,Vitality:10,Strength:10,Dexterity:10,Intelligence:10,Faith:10,Luck:10},
+    gear:["Club","Plank Shield","A loincloth. That's it."],
+    blurb:"You didn't come here to be comfortable. Soul Level 1, flat 10s across the board, a club, and a plank — the Deprived is the blank canvas and the challenge-run badge of honor in one. Every stat point is yours to place, and every death is a personal insult you intend to avenge."
+  }
+};
+
+/* ============ questions ============ */
+const QUESTIONS = [
+  {
+    q:"A lone hollow shambles toward you on the High Wall. What happens next?",
+    opts:[
+      ["I raise my shield, let it swing, then answer with steel.",{knight:2,herald:1}],
+      ["Roll through the attack and punish from behind.",{mercenary:2,thief:1}],
+      ["It dies before it ever reaches me.",{sorcerer:2,pyromancer:1}],
+      ["I hit it so hard the question answers itself.",{warrior:2,deprived:1}]
+    ]
+  },
+  {
+    q:"You're handed the keys to the armory. What do you walk out with?",
+    opts:[
+      ["Something enormous with 'great' in the name.",{warrior:2,knight:1}],
+      ["A pair of fast blades, one for each hand.",{mercenary:2,assassin:1}],
+      ["A knife, a bow, and a quiet exit.",{thief:2}],
+      ["A staff, a talisman, or a flame — the weapon is me.",{sorcerer:1,cleric:1,pyromancer:1}]
+    ]
+  },
+  {
+    q:"Be honest: how do you feel about magic?",
+    opts:[
+      ["Magic is a crutch for people who can't swing a sword.",{warrior:2,knight:1,deprived:1}],
+      ["A spell or two to smooth the rough edges — utility, not identity.",{assassin:2,herald:1}],
+      ["Magic isn't part of the build. Magic IS the build.",{sorcerer:2,cleric:1}],
+      ["Technically it's not magic. Technically it's arson.",{pyromancer:2}]
+    ]
+  },
+  {
+    q:"Fashion Souls is the true endgame. Your wardrobe philosophy?",
+    opts:[
+      ["Full plate. If I can hear my own footsteps echo, good.",{knight:2,warrior:1}],
+      ["Light, fast, and stylish — armor I can actually roll in.",{mercenary:2,thief:1}],
+      ["Robes and mystery. Function follows drip.",{sorcerer:1,cleric:1,pyromancer:1}],
+      ["Clothes? I was going to end up in a loincloth anyway.",{deprived:2}]
+    ]
+  },
+  {
+    q:"You just hit a bonfire with souls to spend. First stat you pump?",
+    opts:[
+      ["Strength. Then Strength. Then, for variety, Strength.",{warrior:2,knight:1}],
+      ["Dexterity — speed and scaling, thank you.",{mercenary:2,thief:1}],
+      ["Intelligence. Knowledge is power, literally.",{sorcerer:2,assassin:1,pyromancer:1}],
+      ["Faith. The gods provide (lightning spears).",{cleric:2,herald:1,pyromancer:1}]
+    ]
+  },
+  {
+    q:"The fog wall looms. Your boss strategy is…",
+    opts:[
+      ["Learn the dance. Dodge the combo, hit the opening, repeat.",{mercenary:2,assassin:1}],
+      ["Shield up, poke safely, never get greedy.",{herald:2,knight:1}],
+      ["Stay at maximum range and make it someone else's problem.",{sorcerer:2,pyromancer:1}],
+      ["Stagger it into the dirt before it finishes its intro.",{warrior:2,deprived:1}]
+    ]
+  },
+  {
+    q:"Pick a damage philosophy:",
+    opts:[
+      ["Bleed procs — watch that health bar chunk.",{thief:2,mercenary:1}],
+      ["Fire. The answer was always fire.",{pyromancer:2}],
+      ["Elemental infusions and clever damage types.",{assassin:2,sorcerer:1}],
+      ["Big number. Gray screen. No notes.",{warrior:2,knight:1}]
+    ]
+  },
+  {
+    q:"How do you feel about other players in your world?",
+    opts:[
+      ["Jolly co-operation! I live to carry hosts.",{herald:2,cleric:1}],
+      ["I invade. Fear the red glow.",{thief:1,assassin:1,mercenary:1}],
+      ["Solo, offline, just me and the game as intended.",{knight:1,warrior:1,deprived:1}],
+      ["I summon help and feel zero shame about it.",{cleric:1,herald:1,sorcerer:1}]
+    ]
+  },
+  {
+    q:"Parries and backstabs — where do you stand?",
+    opts:[
+      ["I live for the riposte. That *shing* sound is my heartbeat.",{assassin:2,thief:1}],
+      ["Backstab fishing is a legitimate strategy and I'm the fisherman.",{thief:2,assassin:1}],
+      ["When it's safe. I'm not risking a whiffed parry on a boss.",{knight:1,herald:1}],
+      ["Never. I hit them in the front like an honest person.",{warrior:2,deprived:1}]
+    ]
+  },
+  {
+    q:"Your relationship with healing:",
+    opts:[
+      ["Estus, chugged bravely at slightly-too-risky moments.",{knight:1,warrior:1,mercenary:1}],
+      ["Miracles — I heal myself, my friends, and my friends' mistakes.",{herald:2,cleric:2}],
+      ["My healing strategy is not getting hit.",{sorcerer:1,thief:1,assassin:1}],
+      ["Healing is for people who make mistakes.",{deprived:2}]
+    ]
+  },
+  {
+    q:"How much suffering are you signing up for?",
+    opts:[
+      ["A fair fight with proven tools. Challenge, not cruelty.",{knight:2,herald:1}],
+      ["Optimal routes, meta weapons, maximum efficiency.",{sorcerer:1,mercenary:1,thief:1}],
+      ["Weird gimmick builds no reasonable person would run.",{pyromancer:2,assassin:1}],
+      ["SL1. Club only. No rolling. Hit me.",{deprived:3}]
+    ]
+  },
+  {
+    q:"Last one: what actually brought you to Lothric?",
+    opts:[
+      ["Duty. The fire must be linked, and someone has to do it.",{knight:1,herald:1,cleric:1}],
+      ["Coin, contracts, and whatever isn't nailed down.",{mercenary:2,thief:1}],
+      ["Forbidden knowledge — the kind academies expel you for.",{sorcerer:2,pyromancer:1}],
+      ["I woke up in a coffin with nothing. Here we are.",{deprived:2}]
+    ]
+  }
+];
+
+/* ============ roman numerals ============ */
+function roman(n){
+  const map=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+  let out="";for(const [v,s] of map){while(n>=v){out+=s;n-=v;}}return out;
+}
+
+/* ============ state & flow ============ */
+let current=0;
+const scores={};
+Object.keys(CLASSES).forEach(k=>scores[k]=0);
+
+const $=id=>document.getElementById(id);
+
+$("startBtn").addEventListener("click",()=>{
+  $("intro").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  renderQuestion();
+});
+
+function renderQuestion(){
+  const q=QUESTIONS[current];
+  $("progressLabel").textContent=`Question ${roman(current+1)} of ${roman(QUESTIONS.length)}`;
+  $("progressFill").style.width=(current/QUESTIONS.length*100)+"%";
+  $("qText").textContent=q.q;
+  const box=$("options");
+  box.innerHTML="";
+  q.opts.forEach(([text,pts])=>{
+    const b=document.createElement("button");
+    b.className="opt";
+    b.textContent=text;
+    b.addEventListener("click",()=>{
+      for(const k in pts) scores[k]+=pts[k];
+      current++;
+      if(current<QUESTIONS.length) renderQuestion();
+      else showResult();
+    });
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showResult(){
+  $("quiz").classList.add("hidden");
+  const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const winner=CLASSES[ranked[0][0]];
+  const second=CLASSES[ranked[1][0]];
+
+  $("resName").textContent=winner.name;
+  $("resEpithet").textContent="“"+winner.epithet+"”";
+  $("resBlurb").textContent=winner.blurb;
+  $("resSL").textContent="Soul Level "+winner.sl;
+
+  const sg=$("resStats");
+  sg.innerHTML="";
+  const maxStat=16;
+  for(const [stat,val] of Object.entries(winner.stats)){
+    const row=document.createElement("div");
+    row.className="stat";
+    row.innerHTML=`<span class="lbl">${stat}</span><span class="bar"><i style="transform:scaleX(${val/maxStat})"></i></span><span class="val">${val}</span>`;
+    sg.appendChild(row);
+  }
+
+  const gearEl=$("resGear");
+  gearEl.innerHTML="";
+  winner.gear.forEach(g=>{
+    const li=document.createElement("li");
+    li.innerHTML=g;
+    gearEl.appendChild(li);
+  });
+
+  $("resRunner").innerHTML=`A close second: <b>${second.name}</b> — worth a look if the banner above felt wrong.`;
+  $("resultView").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("retryBtn").addEventListener("click",()=>{
+  current=0;
+  Object.keys(scores).forEach(k=>scores[k]=0);
+  $("resultView").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  renderQuestion();
+});
+</script>
+</body>
+</html>
